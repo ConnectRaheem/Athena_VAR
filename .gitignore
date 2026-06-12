@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node
+node_modules/
+
+# OS / editor
+.DS_Store
+
+# Large local artifacts not needed by the app:
+# raw h264 segment concats (the .mp4 remuxes are committed and used by the app;
+# re-download instructions in data/clips/README.md)
+data/clips/*.h264
+# superseded detector weights (the app uses yolo11n/yolo11s, which ARE committed)
+data/clips/yolov8*.pt

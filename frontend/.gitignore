@@ -1,0 +1,4 @@
+node_modules/
+# dist/ is committed deliberately: lets the API serve the UI without a node build
+*.local
+.vite/

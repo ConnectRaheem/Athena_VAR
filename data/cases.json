@@ -1,0 +1,155 @@
+{
+  "meta": {
+    "description": "ATHENA historical case bank (proof-of-concept).",
+    "provenance": "SYNTHETIC. These cases are hand-authored to exercise the kNN retrieval and to document the feature schema. They are NOT real refereeing decisions. See docs/DATA.md for how a production bank would be sourced (event-data + officiating outcomes) and the licensing constraints involved.",
+    "schema": {
+      "id": "stable unique string id",
+      "situation_type": "matches the query type from the pipeline ('foul' | 'handball')",
+      "features": "numeric feature vector; only keys shared with the live query affect the distance (see athena/casebank.py)",
+      "decision": "the historical outcome label, e.g. 'foul' | 'no_foul' | 'handball' | 'no_handball'",
+      "team_favored": "side the restart went to, or null when not applicable",
+      "competition": "free-text provenance tag"
+    },
+    "feature_glossary": {
+      "closing_speed": "relative speed of the two players entering the duel (m/s)",
+      "ball_proximity_m": "distance from the ball to the nearer of the two players (m)",
+      "separation_m": "distance between the two players at contact (m)",
+      "from_behind": "1 if the challenge came from behind the opponent, else 0",
+      "studs_up": "1 if the boot was raised studs-first, else 0",
+      "contact_zone": "0=none, 1=ball-then-player, 2=player-then-ball, 3=player-only",
+      "arm_distance_from_body": "lateral distance of the arm from the torso (m)",
+      "ball_to_arm_dist_m": "distance from the ball to the arm at contact (m)",
+      "deliberate": "1 if the arm movement was toward the ball, else 0"
+    }
+  },
+  "cases": [
+    {
+      "id": "foul-001",
+      "situation_type": "foul",
+      "features": {"closing_speed": 8.0, "ball_proximity_m": 0.30, "separation_m": 0.80, "from_behind": 1, "studs_up": 1, "contact_zone": 3},
+      "decision": "foul",
+      "team_favored": "victim",
+      "competition": "synthetic"
+    },
+    {
+      "id": "foul-002",
+      "situation_type": "foul",
+      "features": {"closing_speed": 7.5, "ball_proximity_m": 0.60, "separation_m": 1.30, "from_behind": 1, "studs_up": 0, "contact_zone": 3},
+      "decision": "foul",
+      "team_favored": "victim",
+      "competition": "synthetic"
+    },
+    {
+      "id": "foul-003",
+      "situation_type": "foul",
+      "features": {"closing_speed": 6.5, "ball_proximity_m": 0.50, "separation_m": 1.00, "from_behind": 0, "studs_up": 1, "contact_zone": 2},
+      "decision": "foul",
+      "team_favored": "victim",
+      "competition": "synthetic"
+    },
+    {
+      "id": "foul-004",
+      "situation_type": "foul",
+      "features": {"closing_speed": 9.2, "ball_proximity_m": 0.45, "separation_m": 0.70, "from_behind": 1, "studs_up": 1, "contact_zone": 3},
+      "decision": "foul",
+      "team_favored": "victim",
+      "competition": "synthetic"
+    },
+    {
+      "id": "foul-005",
+      "situation_type": "foul",
+      "features": {"closing_speed": 5.8, "ball_proximity_m": 0.90, "separation_m": 1.10, "from_behind": 0, "studs_up": 0, "contact_zone": 2},
+      "decision": "foul",
+      "team_favored": "victim",
+      "competition": "synthetic"
+    },
+    {
+      "id": "foul-006",
+      "situation_type": "foul",
+      "features": {"closing_speed": 7.0, "ball_proximity_m": 0.40, "separation_m": 1.20, "from_behind": 1, "studs_up": 0, "contact_zone": 3},
+      "decision": "foul",
+      "team_favored": "victim",
+      "competition": "synthetic"
+    },
+    {
+      "id": "nofoul-001",
+      "situation_type": "foul",
+      "features": {"closing_speed": 1.5, "ball_proximity_m": 0.40, "separation_m": 0.90, "from_behind": 0, "studs_up": 0, "contact_zone": 1},
+      "decision": "no_foul",
+      "team_favored": null,
+      "competition": "synthetic"
+    },
+    {
+      "id": "nofoul-002",
+      "situation_type": "foul",
+      "features": {"closing_speed": 2.0, "ball_proximity_m": 0.30, "separation_m": 1.00, "from_behind": 0, "studs_up": 0, "contact_zone": 1},
+      "decision": "no_foul",
+      "team_favored": null,
+      "competition": "synthetic"
+    },
+    {
+      "id": "nofoul-003",
+      "situation_type": "foul",
+      "features": {"closing_speed": 0.8, "ball_proximity_m": 0.70, "separation_m": 1.15, "from_behind": 0, "studs_up": 0, "contact_zone": 1},
+      "decision": "no_foul",
+      "team_favored": null,
+      "competition": "synthetic"
+    },
+    {
+      "id": "nofoul-004",
+      "situation_type": "foul",
+      "features": {"closing_speed": 3.0, "ball_proximity_m": 0.20, "separation_m": 0.95, "from_behind": 0, "studs_up": 0, "contact_zone": 1},
+      "decision": "no_foul",
+      "team_favored": null,
+      "competition": "synthetic"
+    },
+    {
+      "id": "nofoul-005",
+      "situation_type": "foul",
+      "features": {"closing_speed": 2.6, "ball_proximity_m": 0.55, "separation_m": 1.05, "from_behind": 0, "studs_up": 0, "contact_zone": 2},
+      "decision": "no_foul",
+      "team_favored": null,
+      "competition": "synthetic"
+    },
+    {
+      "id": "handball-001",
+      "situation_type": "handball",
+      "features": {"arm_distance_from_body": 0.55, "ball_to_arm_dist_m": 0.05, "deliberate": 1},
+      "decision": "handball",
+      "team_favored": "victim",
+      "competition": "synthetic"
+    },
+    {
+      "id": "handball-002",
+      "situation_type": "handball",
+      "features": {"arm_distance_from_body": 0.60, "ball_to_arm_dist_m": 0.10, "deliberate": 0},
+      "decision": "handball",
+      "team_favored": "victim",
+      "competition": "synthetic"
+    },
+    {
+      "id": "handball-003",
+      "situation_type": "handball",
+      "features": {"arm_distance_from_body": 0.45, "ball_to_arm_dist_m": 0.08, "deliberate": 1},
+      "decision": "handball",
+      "team_favored": "victim",
+      "competition": "synthetic"
+    },
+    {
+      "id": "nohandball-001",
+      "situation_type": "handball",
+      "features": {"arm_distance_from_body": 0.05, "ball_to_arm_dist_m": 0.04, "deliberate": 0},
+      "decision": "no_handball",
+      "team_favored": null,
+      "competition": "synthetic"
+    },
+    {
+      "id": "nohandball-002",
+      "situation_type": "handball",
+      "features": {"arm_distance_from_body": 0.10, "ball_to_arm_dist_m": 0.20, "deliberate": 0},
+      "decision": "no_handball",
+      "team_favored": null,
+      "competition": "synthetic"
+    }
+  ]
+}

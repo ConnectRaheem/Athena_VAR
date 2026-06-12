@@ -1,0 +1,20 @@
+{
+ "comment": "pixel->pitch homography for data/clips/alfheim_cam0_30s.mp4 (ATHENA centre-origin metres). Fitted via RANSAC against the Alfheim ZXY sensor ground truth at 18:01:14; inlier RMS 0.42 m. Reliable in the player-cluster support region (left half); extrapolation toward image edges degrades.",
+ "homography": [
+  [
+   0.011634907423769575,
+   0.05559544497976825,
+   -30.761824651551677
+  ],
+  [
+   0.004212716110034671,
+   0.02258044514831342,
+   -13.488349754515394
+  ],
+  [
+   -0.00018491743814191852,
+   -0.0023522552659385456,
+   1.0
+  ]
+ ]
+}

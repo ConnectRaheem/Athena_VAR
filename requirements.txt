@@ -1,0 +1,25 @@
+# ATHENA Python dependencies.
+#
+# The decision core (athena/core, events, offside, casebank, decision, pipeline),
+# the synthetic scenarios, the CLI demo, and the tests all run on a BARE Python
+# 3.9+ interpreter with NOTHING installed.
+#
+#   pip install -r requirements.txt
+
+# --- Web API (lightweight; needed to serve the React UI's backend) ----------
+fastapi>=0.110        # JSON API (webapp/app.py)
+uvicorn[standard]>=0.27   # ASGI server: uvicorn webapp.app:app
+python-multipart>=0.0.9   # file uploads (clip endpoint)
+
+# --- Real-video perception (heavy; only for analysing uploaded clips) -------
+# Pulls in PyTorch via ultralytics -- large, and offline/slow on a CPU-only box.
+# Omit these and the engine + UI still run on the synthetic sample situations.
+#
+# Version pins matter on Intel macOS: the last torch built for x86_64 mac is
+# 2.2.2, which is compiled against NumPy 1.x -- so numpy<2, and opencv must be
+# <=4.10 (4.13+ requires numpy>=2). On Linux/Apple-Silicon these pins are
+# unnecessary but harmless to relax.
+ultralytics>=8.0            # YOLO detector (YOLO11) ('person' + 'sports ball')
+opencv-python==4.10.0.84    # video decode + homography (cv2.findHomography)
+numpy>=1.24,<2              # projection maths (torch 2.2.x ABI)
+imageio-ffmpeg>=0.4         # bundled ffmpeg binary (remux raw .h264 -> .mp4)
